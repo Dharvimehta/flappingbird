@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bue35au51vt0j"]
+
+[ext_resource type="Texture2D" uid="uid://dteim0l3xr3yy" path="res://flappy bird/bg.png" id="1_cmusi"]
+
+[node name="flappy bird" type="Node2D" unique_id=1172258237]
+
+[node name="Bg" type="Sprite2D" parent="." unique_id=558140667]
+position = Vector2(573.75, 325)
+scale = Vector2(1.3246526, 0.84375)
+texture = ExtResource("1_cmusi")

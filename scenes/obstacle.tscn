@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dfd7lsjqtfwjc"]
+
+[ext_resource type="Texture2D" uid="uid://dl53kko6q6e1l" path="res://flappy bird/pipe.png" id="1_7ukg5"]
+
+[node name="obstacle" type="Node2D" unique_id=1694795529]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=576145999]
+texture = ExtResource("1_7ukg5")
