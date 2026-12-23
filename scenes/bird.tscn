@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bi5n0xpp2jr2b" path="res://flappy bird/bird1.png" id="1_hq4t0"]
 [ext_resource type="Texture2D" uid="uid://ibnfp64v24o3" path="res://flappy bird/bird2.png" id="2_twsrt"]
 [ext_resource type="Texture2D" uid="uid://dj65ekdo2x5mw" path="res://flappy bird/bird3.png" id="3_b7mtg"]
+[ext_resource type="Script" uid="uid://ckw7ode822j7u" path="res://scenes/bird.gd" id="4_twsrt"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_aui74"]
 animations = [{
@@ -29,9 +30,13 @@ height = 50.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=273143677]
 sprite_frames = SubResource("SpriteFrames_aui74")
+autoplay = "default"
 frame = 2
 frame_progress = 0.874716
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D" unique_id=568559226]
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_lfkbx")
+script = ExtResource("4_twsrt")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=831270902]

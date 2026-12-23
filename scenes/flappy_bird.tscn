@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bue35au51vt0j"]
 
 [ext_resource type="Texture2D" uid="uid://dteim0l3xr3yy" path="res://flappy bird/bg.png" id="1_cmusi"]
+[ext_resource type="PackedScene" uid="uid://rirlv7h70kv0" path="res://scenes/bird.tscn" id="2_m3bpb"]
+[ext_resource type="PackedScene" uid="uid://dfd7lsjqtfwjc" path="res://scenes/obstacle.tscn" id="3_inwqo"]
 
 [node name="flappy bird" type="Node2D" unique_id=1172258237]
 
@@ -8,3 +10,13 @@
 position = Vector2(573.75, 325)
 scale = Vector2(1.3246526, 0.84375)
 texture = ExtResource("1_cmusi")
+
+[node name="bird" parent="." unique_id=1288176118 instance=ExtResource("2_m3bpb")]
+position = Vector2(167, 289)
+
+[node name="obstacle" parent="." unique_id=1694795529 instance=ExtResource("3_inwqo")]
+position = Vector2(327, 140)
+
+[node name="obstacle2" parent="." unique_id=507349444 instance=ExtResource("3_inwqo")]
+position = Vector2(440, 510)
+rotation = 3.1415927
