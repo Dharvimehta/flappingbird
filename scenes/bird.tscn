@@ -1,42 +1,121 @@
 [gd_scene format=3 uid="uid://rirlv7h70kv0"]
 
-[ext_resource type="Texture2D" uid="uid://bi5n0xpp2jr2b" path="res://flappy bird/bird1.png" id="1_hq4t0"]
-[ext_resource type="Texture2D" uid="uid://ibnfp64v24o3" path="res://flappy bird/bird2.png" id="2_twsrt"]
-[ext_resource type="Texture2D" uid="uid://dj65ekdo2x5mw" path="res://flappy bird/bird3.png" id="3_b7mtg"]
+[ext_resource type="Texture2D" uid="uid://b2vvhacsg3ojg" path="res://flappy bird/textures/bird.png" id="1_kqhkv"]
 [ext_resource type="Script" uid="uid://ckw7ode822j7u" path="res://scenes/bird.gd" id="4_twsrt"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_aui74"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_hq4t0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("2_twsrt")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_b7mtg")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 10.0
-}]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lfkbx"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lfkbx"]
+[sub_resource type="Animation" id="Animation_3po83"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bird:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bird:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, -5)]
+}
+
+[sub_resource type="Animation" id="Animation_hq4t0"]
+resource_name = "flap"
+length = 0.39999999999999997
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bird:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bird:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [2, 1, 0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_twsrt"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bird:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.70000005),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 1, 0, 1, 2, 1, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Bird:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -5), Vector2(0, 5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b7mtg"]
+_data = {
+&"RESET": SubResource("Animation_3po83"),
+&"flap": SubResource("Animation_hq4t0"),
+&"idle": SubResource("Animation_twsrt")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aui74"]
 radius = 18.0
-height = 50.0
+height = 46.0
 
-[node name="bird" type="Node2D" unique_id=1288176118]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=273143677]
-sprite_frames = SubResource("SpriteFrames_aui74")
-autoplay = "default"
-frame = 2
-frame_progress = 0.874716
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D" unique_id=568559226]
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_lfkbx")
+[node name="Player" type="RigidBody2D" unique_id=1691677635]
+physics_material_override = SubResource("PhysicsMaterial_lfkbx")
 script = ExtResource("4_twsrt")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=831270902]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1471719875]
+libraries/ = SubResource("AnimationLibrary_b7mtg")
+autoplay = &"idle"
+
+[node name="Bird" type="Sprite2D" parent="." unique_id=1725529414]
+position = Vector2(-1, -5)
+texture = ExtResource("1_kqhkv")
+hframes = 3
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=399810064]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_aui74")
