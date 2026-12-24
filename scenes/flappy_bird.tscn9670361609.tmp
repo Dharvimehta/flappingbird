@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bue35au51vt0j"]
+
+[ext_resource type="Script" uid="uid://cun723hikqxtk" path="res://scripts/flappy_bird.gd" id="1_ccgm5"]
+[ext_resource type="Texture2D" uid="uid://hwrcqpy023jd" path="res://flappy bird/textures/background.png" id="1_nj5km"]
+[ext_resource type="PackedScene" uid="uid://rirlv7h70kv0" path="res://scenes/bird.tscn" id="2_m3bpb"]
+[ext_resource type="PackedScene" uid="uid://japuk4eh7g62" path="res://scenes/ground.tscn" id="3_m3bpb"]
+[ext_resource type="PackedScene" uid="uid://bia5stb2w28ot" path="res://scenes/obstaclespawner.tscn" id="3_y51wb"]
+
+[node name="flappy bird" type="Node2D" unique_id=1172258237]
+script = ExtResource("1_ccgm5")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2121991588]
+texture = ExtResource("1_nj5km")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="obstaclespawner" parent="." unique_id=1031456981 instance=ExtResource("3_y51wb")]
+position = Vector2(700, 400)
+
+[node name="ground" parent="." unique_id=92172685 instance=ExtResource("3_m3bpb")]
+position = Vector2(-3, 690)
+
+[node name="Player" parent="." unique_id=1691677635 instance=ExtResource("2_m3bpb")]
+position = Vector2(94, 254)
+gravity_scale = 0.0
+
+[connection signal="game_started" from="Player" to="." method="_on_player_game_started"]
