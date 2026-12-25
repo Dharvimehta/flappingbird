@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bos6nthfwfxjt"]
+
+[ext_resource type="AudioStream" uid="uid://qhggblf4a4yh" path="res://flappy bird/audio/time_for_adventure.mp3" id="1_05ggv"]
+
+[node name="music" type="AudioStreamPlayer2D" unique_id=1902646435]
+stream = ExtResource("1_05ggv")
+volume_db = -9.0
+autoplay = true

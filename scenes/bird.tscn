@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://rirlv7h70kv0"]
 
 [ext_resource type="Texture2D" uid="uid://b2vvhacsg3ojg" path="res://flappy bird/textures/bird.png" id="1_kqhkv"]
+[ext_resource type="AudioStream" uid="uid://b21q2c7qmsecd" path="res://flappy bird/audio/wing.wav" id="3_hq4t0"]
+[ext_resource type="AudioStream" uid="uid://dx61pwenap32b" path="res://flappy bird/audio/hit.wav" id="4_b7mtg"]
 [ext_resource type="Script" uid="uid://ckw7ode822j7u" path="res://scripts/bird.gd" id="4_twsrt"]
+[ext_resource type="AudioStream" uid="uid://s8h1hhbk8bqa" path="res://flappy bird/audio/point.wav" id="5_b7mtg"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lfkbx"]
 
@@ -120,3 +123,14 @@ frame = 1
 position = Vector2(0, -5)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_aui74")
+
+[node name="Flapsound" type="AudioStreamPlayer" parent="." unique_id=1871034591]
+stream = ExtResource("3_hq4t0")
+volume_db = -9.905
+
+[node name="Hitsound" type="AudioStreamPlayer" parent="." unique_id=62660417]
+stream = ExtResource("4_b7mtg")
+volume_db = -9.0
+
+[node name="Scoresound" type="AudioStreamPlayer" parent="." unique_id=675334935]
+stream = ExtResource("5_b7mtg")

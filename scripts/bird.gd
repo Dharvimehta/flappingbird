@@ -6,7 +6,10 @@ signal game_started
 signal died
 signal scored
 
+@onready var flapsound: AudioStreamPlayer = $Flapsound
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var hitsound: AudioStreamPlayer = $Hitsound
+@onready var scoresound: AudioStreamPlayer = $Scoresound
 
 var started:= false
 var is_alive =true
@@ -35,12 +38,15 @@ func flap():
 	linear_velocity.y= -340.0
 	angular_velocity=-5.0
 	animation_player.play("flap")
+	flapsound.play()
 	
 func die()->void:
 	if is_alive:
 		is_alive=false 
 		died.emit()
+		hitsound.play()
 		
 func scorepoint()-> void:
 	if is_alive:
 		scored.emit()
+		scoresound.play()
