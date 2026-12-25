@@ -9,12 +9,12 @@
 size = Vector2(10, 118.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sh7k1"]
-size = Vector2(76, 1286)
+size = Vector2(41, 1278)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aui74"]
-size = Vector2(76, 482)
+size = Vector2(53.5, 469)
 
-[node name="obstacle" type="CharacterBody2D" unique_id=1120456850]
+[node name="obstacle" type="CharacterBody2D" unique_id=1120456850 groups=["obstacles"]]
 script = ExtResource("1_drdry")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=573058859]
@@ -37,7 +37,7 @@ texture = ExtResource("2_cjuko")
 flip_v = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pipes/Pipe top" unique_id=629052588]
-position = Vector2(0, -703)
+position = Vector2(-11.5, -707)
 shape = SubResource("RectangleShape2D_sh7k1")
 
 [node name="Pipe bottom" type="Area2D" parent="Pipes" unique_id=709730748]
@@ -47,7 +47,7 @@ position = Vector2(0, 300)
 texture = ExtResource("2_cjuko")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pipes/Pipe bottom" unique_id=2139899790]
-position = Vector2(0, 300)
+position = Vector2(-7.75, 303)
 shape = SubResource("RectangleShape2D_aui74")
 
 [connection signal="body_entered" from="Scorearea" to="." method="_on_scorearea_body_entered"]

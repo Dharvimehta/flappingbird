@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dlx68vhngag5v"]
+
+[ext_resource type="Script" uid="uid://cakwx2k4e2pny" path="res://scripts/hud.gd" id="1_oo0fn"]
+[ext_resource type="FontFile" uid="uid://dm4mi8inm8h5k" path="res://flappy bird/fonts/flappyfont.TTF" id="2_5ysmq"]
+[ext_resource type="Texture2D" uid="uid://w1wt0g8e77uf" path="res://flappy bird/textures/message.png" id="3_5ysmq"]
+[ext_resource type="PackedScene" uid="uid://cpojo10x5w7v" path="res://scenes/gameoverscreen.tscn" id="4_6fi6k"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_lfkbx"]
+font = ExtResource("2_5ysmq")
+font_size = 48
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=1416129931]
+script = ExtResource("1_oo0fn")
+
+[node name="Scorelabel" type="Label" parent="." unique_id=421352439]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 50.0
+offset_bottom = 110.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_5ysmq")
+text = "999"
+label_settings = SubResource("LabelSettings_lfkbx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Startmsg" type="TextureRect" parent="." unique_id=511420675]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -138.0
+offset_top = -286.0
+offset_right = 138.0
+offset_bottom = 114.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_5ysmq")
+
+[node name="Gameoverscreen" parent="." unique_id=2102219678 instance=ExtResource("4_6fi6k")]

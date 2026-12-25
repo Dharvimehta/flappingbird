@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://rirlv7h70kv0" path="res://scenes/bird.tscn" id="2_m3bpb"]
 [ext_resource type="PackedScene" uid="uid://japuk4eh7g62" path="res://scenes/ground.tscn" id="3_m3bpb"]
 [ext_resource type="PackedScene" uid="uid://bia5stb2w28ot" path="res://scenes/obstaclespawner.tscn" id="3_y51wb"]
+[ext_resource type="PackedScene" uid="uid://dlx68vhngag5v" path="res://scenes/hud.tscn" id="6_y51wb"]
 
 [node name="flappy bird" type="Node2D" unique_id=1172258237]
 script = ExtResource("1_ccgm5")
@@ -21,7 +22,11 @@ position = Vector2(700, 400)
 position = Vector2(-3, 690)
 
 [node name="Player" parent="." unique_id=1691677635 instance=ExtResource("2_m3bpb")]
-position = Vector2(94, 254)
+position = Vector2(118, 417)
 gravity_scale = 0.0
 
+[node name="HUD" parent="." unique_id=1416129931 instance=ExtResource("6_y51wb")]
+
+[connection signal="died" from="Player" to="." method="_on_player_died"]
 [connection signal="game_started" from="Player" to="." method="_on_player_game_started"]
+[connection signal="scored" from="Player" to="." method="_on_player_scored"]

@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://cpojo10x5w7v"]
+
+[ext_resource type="Script" uid="uid://dxyxamd8pec58" path="res://scripts/gameoverscreen.gd" id="1_dr4a0"]
+[ext_resource type="Texture2D" uid="uid://poio2cuyfafq" path="res://flappy bird/textures/gameover.png" id="1_nlv8v"]
+[ext_resource type="FontFile" uid="uid://dm4mi8inm8h5k" path="res://flappy bird/fonts/flappyfont.TTF" id="2_dr4a0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_lfkbx"]
+font = ExtResource("2_dr4a0")
+font_size = 48
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Gameoverscreen" type="Control" unique_id=2102219678]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dr4a0")
+
+[node name="Panel" type="Panel" parent="." unique_id=1343047172]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -183.5625
+offset_top = -219.5
+offset_right = 183.5625
+offset_bottom = 219.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Gameover" type="TextureRect" parent="Panel" unique_id=1773884491]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -144.0
+offset_top = 65.0
+offset_right = 144.0
+offset_bottom = 128.0
+grow_horizontal = 2
+texture = ExtResource("1_nlv8v")
+
+[node name="Scorelabel" type="Label" parent="Panel" unique_id=1837224487]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.5
+offset_top = -65.5
+offset_right = 145.5
+offset_bottom = 3.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Score:999"
+label_settings = SubResource("LabelSettings_lfkbx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="highScorelabel" type="Label" parent="Panel" unique_id=171370695]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.5
+offset_top = 13.5
+offset_right = 145.5
+offset_bottom = 82.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Best:999"
+label_settings = SubResource("LabelSettings_lfkbx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="retry Button" type="Button" parent="Panel" unique_id=282643651]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -72.5
+offset_top = -123.0
+offset_right = 72.5
+offset_bottom = -66.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("2_dr4a0")
+theme_override_font_sizes/font_size = 48
+text = "RETRY
+"
+
+[connection signal="pressed" from="Panel/retry Button" to="." method="_on_retry_button_pressed"]
