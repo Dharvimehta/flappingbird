@@ -19,8 +19,9 @@ func _on_player_game_started() -> void:
 func _on_player_died() -> void:
 	obstaclespawner.stop()
 	ground.get_node("AnimationPlayer").pause()
-	get_tree().call_group("obstacles", "stop")
-	
+	get_tree().call_group("obstacles","stop")
+	await get_tree().create_timer(0.5).timeout
+	hud.show_gmovrscr(score,123)
 
 
 func _on_player_scored() -> void:

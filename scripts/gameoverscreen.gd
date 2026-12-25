@@ -11,4 +11,4 @@ func init_screen(score:int, high_score:int)->void:
 
 
 func _on_retry_button_pressed() -> void:
-	print("restry")
+	get_tree().reload_current_scene()
